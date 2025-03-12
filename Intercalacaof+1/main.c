@@ -1,17 +1,19 @@
 
 #include "heap.h"
 #include "substituicao.h"
+#include "intercalacaof1.h"
 
 int main() {
     
     Heap memP;
 
-    FILE* arquivo = fopen("PROVAO.TXT", "r");
+    FILE *arquivo = fopen("PROVAO.TXT", "r");
     FILE *fitasEntrada[19];  // Array de ponteiros para arquivos
+    FILE *fitaSaida;
     char nomeArquivo[30];     // Buffer para armazenar o nome do arquivo
 
     for (int j = 0; j < 19; j++) {
-        sprintf(nomeArquivo, "fitas/fita%d.txt", j + 1);  // Caminho do arquivo
+        sprintf(nomeArquivo, "fita%d.txt", j + 1);  // Caminho do arquivo
 
         // Tenta abrir o arquivo para leitura
         fitasEntrada[j] = fopen(nomeArquivo, "w");
@@ -29,13 +31,13 @@ int main() {
             printf("Arquivo %s aberto com sucesso!\n", nomeArquivo);
         }
     }
-
+    fitaSaida = fopen("fitaSaida.txt", "w+");
 
     //int i = 0;
 
     selecaoPorSub(arquivo, memP, fitasEntrada);
+    intercalaBlocos(fitasEntrada, fitaSaida, &memP);
     
-
 
     fclose(arquivo);
 
@@ -45,6 +47,8 @@ int main() {
                 fclose(fitasEntrada[j]);
             }
         }
+
+    fclose(fitaSaida);    
     return 0;
 }
 
