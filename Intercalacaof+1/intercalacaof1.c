@@ -57,11 +57,11 @@ void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP) {
         else {
             fprintf( fitaSaida, "#");
             qntFitas = 19;
-        
+
         }
     
     }
-    fitasVazias = 0;
+/*     fitasVazias = 0;
     int cont = 0;
     rewind(fitaSaida);
     blockSituation = 1;
@@ -75,15 +75,6 @@ void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP) {
         }
         fprintf(fitasEntrada[cont % 19], "#");
         cont++;
-    }
+    } */
     
 }
-
-/*
-1- 5, 7, 8   |3, 4
-2- 3, 12, 16 |6, 9
-3- 9, 10, 11 |2
-
-heap  - 7, 9, 12
-saida - 3, 5, 7, 9,8, 9, 10, 11, 12, 16 | 2, 3, 4, 6, 9
-*/
