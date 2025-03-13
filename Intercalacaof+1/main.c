@@ -16,7 +16,7 @@ int main() {
         sprintf(nomeArquivo, "fita%d.txt", j + 1);  // Caminho do arquivo
 
         // Tenta abrir o arquivo para leitura
-        fitasEntrada[j] = fopen(nomeArquivo, "w");
+        fitasEntrada[j] = fopen(nomeArquivo, "w+");
 
         // Se o arquivo não existir, cria o arquivo
         if (fitasEntrada[j] == NULL) {
@@ -41,13 +41,13 @@ int main() {
 
     fclose(arquivo);
 
-        // Fechar os arquivos abertos
+/*         // Fechar os arquivos abertos
         for (int j = 0; j < 19; j++) {
             if (fitasEntrada[j] != NULL) {
                 fclose(fitasEntrada[j]);
             }
         }
-
+ */
     fclose(fitaSaida);    
     return 0;
 }
