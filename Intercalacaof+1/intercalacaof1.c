@@ -34,7 +34,7 @@ void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP) {
             for (int i = 0; i < 19; i++){
                 if(alunoTemp.nota == indices[i]){
                     numFita = i;
-                    break;
+                    //break;
                 }
             }
             blockSituation = lerAluno(fitasEntrada[numFita], &alunoTemp);
@@ -60,7 +60,7 @@ void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP) {
         }
     
     } 
-/*     fitasVazias = 0;
+    fitasVazias = 0;
     int cont = 0;
     rewind(fitaSaida);
     blockSituation = 1;
@@ -74,6 +74,6 @@ void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP) {
         }
         fprintf(fitasEntrada[cont % 19], "#");
         cont++;
-    } */
+    } 
     
 }
