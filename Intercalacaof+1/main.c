@@ -8,11 +8,11 @@ int main() {
     Heap memP;
 
     FILE *arquivo = fopen("PROVAO.TXT", "r");
-    FILE *fitasEntrada[19];  // Array de ponteiros para arquivos
+    FILE *fitasEntrada[TAM];  // Array de ponteiros para arquivos
     FILE *fitaSaida;
     char nomeArquivo[30];     // Buffer para armazenar o nome do arquivo
 
-    for (int j = 0; j < 19; j++) {
+    for (int j = 0; j < TAM; j++) {
         sprintf(nomeArquivo, "fita%d.txt", j + 1);  // Caminho do arquivo
 
         // Tenta abrir o arquivo para leitura
@@ -36,18 +36,19 @@ int main() {
     //int i = 0;
 
     selecaoPorSub(arquivo, memP, fitasEntrada);
-    intercalaBlocos(fitasEntrada, fitaSaida, &memP);
+    printf("chegou aqui");
+    f1(fitasEntrada, fitaSaida, &memP);
     
 
     fclose(arquivo);
 
-/*         // Fechar os arquivos abertos
-        for (int j = 0; j < 19; j++) {
+         // Fechar oss arquivos abertos
+        for (int j = 0; j < TAM; j++) {
             if (fitasEntrada[j] != NULL) {
                 fclose(fitasEntrada[j]);
             }
         }
- */
+ 
     fclose(fitaSaida);    
     return 0;
 }

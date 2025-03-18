@@ -1,7 +1,7 @@
 #ifndef HEAP_H
 #define HEAP_H
 
-
+#define TAM 19
 #include <stdio.h>
 
 typedef struct{

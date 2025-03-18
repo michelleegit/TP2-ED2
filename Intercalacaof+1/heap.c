@@ -32,7 +32,7 @@ void trocar(Aluno *a, Aluno *b){
 // Função para inserir um novo elemento no heap
 void inserirHeap(Heap *heap, Aluno novo) {
     // Verifica se há espaço no heap
-    if (heap->tamanho >= 19) {
+    if (heap->tamanho >= TAM) {
         printf("Erro: Heap cheio!\n");
         return;
     }
@@ -79,6 +79,11 @@ Aluno removerHeap(Heap *heap){
 }
 
 void imprimirHeap(Heap *heap) {
+    if( heap->tamanho == 0 ){
+        printf("Heap vazio\n");
+        return;
+    }
+    
     for (int i = 0; i < heap->tamanho; i++) {
         printf("%ld %.1f %s %s %s\n", heap->dados[i].numinsc, heap->dados[i].nota, 
                heap->dados[i].estado, heap->dados[i].cidade, heap->dados[i].curso);

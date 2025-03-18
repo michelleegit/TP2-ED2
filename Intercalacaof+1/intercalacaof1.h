@@ -4,8 +4,11 @@
 #include "substituicao.h"
 #include <stdbool.h>
 
-void intercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP);
-void reiniciaArquivos(FILE *fitasEntrada[]);
+int arquivoVazio(FILE *arquivo);
+void IntercalaBlocos(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP);
+void redistribui(FILE *fitasEntrada[], FILE *fitaSaida);
+void f1(FILE *fitasEntrada[], FILE *fitaSaida, Heap *memP);
+
 
 
 #endif //INTERCALACAOF1_H
